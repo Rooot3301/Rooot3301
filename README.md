@@ -225,6 +225,8 @@ I've recently started taking a closer look at the security of self-hosted applic
 - Distinguish ordinary bugs from vulnerabilities with a demonstrated security impact.
 - Report findings privately through the appropriate disclosure channel.
 
+For code review and security work, I use Claude as a second pair of eyes: checking code, helping identify security issues and assisting with vulnerability fixes. I'm responsible for reviewing and validating the changes.
+
 I'm still learning, and I'd rather take the time to get a report right than rush one out.
 
 ---
