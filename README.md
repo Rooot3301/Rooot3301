@@ -203,6 +203,19 @@ Built around the idea that investigation tooling should assist the analyst — *
 
 ---
 
+## `> ls ./security-research`
+
+I've recently started taking a closer look at the security of self-hosted applications. I test in isolated, authorized lab environments and try to understand what actually happens before drawing conclusions.
+
+- Review application behavior, access controls and dependencies.
+- Reproduce potential issues with test accounts and keep clear evidence.
+- Distinguish ordinary bugs from vulnerabilities with a demonstrated security impact.
+- Report findings privately through the appropriate disclosure channel.
+
+I'm still learning, and I'd rather take the time to get a report right than rush one out.
+
+---
+
 ## `> sudo homelab status`
 
 ### 🏠 Homelab
