@@ -247,19 +247,18 @@ without discovering in production that *“technically it worked in the lab”*.
 
 ## `> ls ./other-interests`
 
-Cybersecurity isn't the only thing running in my brain.
+There's more to life than servers and security alerts. I've always loved anything to do with space, whether it's real spaceflight or science fiction.
 
-🚀 Space & space exploration  
-🌌 Science fiction  
-🛰️ Star Citizen & Squadron 42  
-📸 Virtual photography  
-🎥 Content creation  
-🛠️ Digital & community projects  
+🚀 **Space exploration** and the technology behind it  
+📡 **Radio / SDR** — learning to receive satellites and signals from the ISS  
+🛰️ **Star Citizen & Squadron 42** — long-time fan  
+📸 **Virtual photography** and cinematic video editing  
+🎸 **Music** — rock, metal and a little too much electronic music  
+🛠️ **3D printing** and making things just because I can  
 
-I'm also building projects through **33011 Digital**, mixing technology, content and the universes I'm passionate about.
+I also run **33011 Digital**, where I build fan projects and share things I've made for the games and communities I love.
 
 ---
-
 ## `> git log --graph --oneline`
 
 <p align="center">
@@ -302,7 +301,7 @@ I'm also building projects through **33011 Digital**, mixing technology, content
 
 <p align="center">
   <img
-    src="https://raw.githubusercontent.com/Rooot3301/Rooot3301/spotify-card/spotify-card.svg"
+    src="https://raw.githubusercontent.com/Rooot3301/Rooot3301/spotify-card/spotify-card.svg?v=single-track"
     alt="Last played on Spotify"
   />
 </p>
