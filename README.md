@@ -6,7 +6,7 @@
 
 **Cybersecurity · Infrastructure · OSINT · Digital Investigation**
 
-*Building, securing and understanding systems — then probably breaking them again in the homelab.*
+*I spend a lot of time in front of a terminal. Sometimes it's even for work.*
 
 <br>
 
@@ -26,9 +26,9 @@
 
 ## `> whoami`
 
-I'm a 🇫🇷 **Cybersecurity & Infrastructure Technician** working with real-world production environments, Linux systems, virtualization, networking, endpoint security and automation.
+Hey, I'm Root3301. I work in **cybersecurity and infrastructure**, mostly with Linux, networks, virtualization, endpoint security and monitoring.
 
-Outside of work, I spend most of my time experimenting with infrastructure, building tools, investigating how things work and running a slightly unreasonable homelab.
+Outside of work, I'm usually in my homelab trying something new. I like figuring out how things work, getting my hands dirty and building tools for problems I actually run into.
 
 ```text
 root@github
@@ -61,7 +61,7 @@ root@github
     └── 33011 Digital
 ```
 
-My philosophy is pretty simple:
+The idea is simple:
 
 > **Understand the system. Automate what can be automated. Secure what matters.**
 
@@ -288,12 +288,12 @@ I'm also building projects through **33011 Digital**, mixing technology, content
 
 ---
 
-## `> spotify --recent`
+## `> spotify --last`
 
 <p align="center">
   <img
     src="https://raw.githubusercontent.com/Rooot3301/Rooot3301/spotify-card/spotify-card.svg"
-    alt="Spotify recently played"
+    alt="Last played on Spotify"
   />
 </p>
 
