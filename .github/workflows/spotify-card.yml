@@ -27,7 +27,7 @@ jobs:
               conf = json.loads(os.environ["SPOTIFY_WIDGET_CONFIG"])
               user = conf["user"]
               forbidden = [user.casefold()] + [v.casefold() for v in conf["redact"]]
-              query = urllib.parse.urlencode(dict(user=user, count=5, unique=1, profile="off", username="off", avatar=0, time=0, now_playing=0, theme="dark"))
+              query = urllib.parse.urlencode(dict(user=user, count=1, unique=1, profile="off", username="off", avatar=0, time=0, now_playing=0, theme="dark"))
               endpoints = ["https://spotify-recently-played.jeffreyca.workers.dev/svg?", "https://spotify-recently-played-readme.vercel.app/api?"]
               data = None
               for endpoint in endpoints:
