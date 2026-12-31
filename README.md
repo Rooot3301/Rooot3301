@@ -291,12 +291,10 @@ I'm also building projects through **33011 Digital**, mixing technology, content
 ## `> spotify --recent`
 
 <p align="center">
-  <a href="https://open.spotify.com/user/root3301">
-    <img
-      src="https://spotify-recently-played-readme.vercel.app/api?user=root3301&count=5&unique=true"
-      alt="Spotify recently played"
-    />
-  </a>
+  <img
+    src="https://raw.githubusercontent.com/Rooot3301/Rooot3301/spotify-card/spotify-card.svg"
+    alt="Spotify recently played"
+  />
 </p>
 
 ---
