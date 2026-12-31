@@ -284,14 +284,14 @@ I also run **33011 Digital**, where I build fan projects and share things I've m
 
 <p align="center">
   <img
-    src="https://github-readme-stats.vercel.app/api?username=Rooot3301&show_icons=true&include_all_commits=true&count_private=true&theme=transparent&hide_border=true"
+    src="https://raw.githubusercontent.com/Rooot3301/Rooot3301/profile-stats/github-stats.svg"
     height="165"
-    alt="GitHub stats"
+    alt="Public GitHub activity"
   />
   <img
-    src="https://github-readme-stats.vercel.app/api/top-langs?username=Rooot3301&layout=compact&langs_count=6&theme=transparent&hide_border=true"
+    src="https://raw.githubusercontent.com/Rooot3301/Rooot3301/profile-stats/github-languages.svg"
     height="165"
-    alt="Most used languages"
+    alt="Languages in public repositories"
   />
 </p>
 
