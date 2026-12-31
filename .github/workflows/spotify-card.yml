@@ -1,0 +1,131 @@
+name: Refresh Spotify card
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: spotify-card
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Fetch and redact the Spotify card
+        env:
+          SPOTIFY_WIDGET_CONFIG: ${{ secrets.SPOTIFY_WIDGET_CONFIG }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.parse, urllib.request, xml.etree.ElementTree as ET, base64, hashlib, subprocess, re
+          NS = "http://www.w3.org/2000/svg"
+          XLINK = "http://www.w3.org/1999/xlink"
+          ET.register_namespace("", NS)
+          ET.register_namespace("xlink", XLINK)
+          def main():
+              conf = json.loads(os.environ["SPOTIFY_WIDGET_CONFIG"])
+              user = conf["user"]
+              forbidden = [user.casefold()] + [v.casefold() for v in conf["redact"]]
+              query = urllib.parse.urlencode(dict(user=user, count=5, unique=1, profile="off", username="off", avatar=0, time=0, now_playing=0, theme="dark"))
+              endpoints = ["https://spotify-recently-played.jeffreyca.workers.dev/svg?", "https://spotify-recently-played-readme.vercel.app/api?"]
+              data = None
+              for endpoint in endpoints:
+                  try:
+                      request = urllib.request.Request(endpoint + query, headers={"User-Agent": "Mozilla/5.0"})
+                      with urllib.request.urlopen(request, timeout=20) as response:
+                          if response.headers.get_content_type() != "image/svg+xml":
+                              continue
+                          candidate = response.read(1500001)
+                          if len(candidate) > 1500000 or b"authorization needed" in candidate.lower():
+                              continue
+                          data = candidate
+                          break
+                  except Exception:
+                      pass
+              if data is None or b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper():
+                  raise ValueError("invalid upstream card")
+              svg = ET.fromstring(data)
+              if svg.tag != "{%s}svg" % NS:
+                  raise ValueError("not SVG")
+              allowed = {"svg", "g", "a", "path", "rect", "circle", "ellipse", "line", "polyline", "polygon", "text", "tspan", "title", "desc", "clipPath", "defs", "image", "style", "linearGradient", "radialGradient", "stop", "mask"}
+              for node in list(svg.iter()):
+                  tag = node.tag.split("}")[-1]
+                  if node.tag != "{%s}%s" % (NS, tag) or tag not in allowed:
+                      raise ValueError("unexpected SVG element")
+                  if tag in {"title", "desc"}:
+                      node.text = "Spotify recently played"
+                  if tag == "a":
+                      node.tag = "{%s}g" % NS
+                  for key, value in list(node.attrib.items()):
+                      local = key.split("}")[-1]
+                      if local in {"aria-label", "aria-labelledby", "aria-describedby", "title"} or (tag == "a" and local in {"href", "target", "rel"}):
+                          del node.attrib[key]
+                          continue
+                      if local.lower().startswith("on"):
+                          raise ValueError("event handler")
+                      if local == "href":
+                          if tag == "image" and re.fullmatch(r"data:image/(?:png|jpeg|jpg|webp);base64,[A-Za-z0-9+/=\s]+", value):
+                              continue
+                          if not value.startswith("#"):
+                              raise ValueError("external reference")
+                      if "url(" in value.lower() and any(not part.strip(" '\"").startswith("#") for part in re.findall(r"url\((.*?)\)", value, re.I)):
+                          raise ValueError("external CSS reference")
+                  if tag == "style" and node.text:
+                      if "@import" in node.text.lower() or any(not part.strip(" '\"").startswith("#") for part in re.findall(r"url\((.*?)\)", node.text, re.I)):
+                          raise ValueError("external stylesheet")
+              if not any(n.tag == "{%s}image" % NS for n in svg.iter()):
+                  raise ValueError("missing track artwork")
+              svg.set("aria-label", "Spotify recently played")
+              body = ET.tostring(svg, encoding="utf-8", xml_declaration=True)
+              visible = body.decode("utf-8").casefold()
+              if any(v in visible for v in forbidden):
+                  raise ValueError("identity present")
+              return body
+          if __name__ == "__main__":
+              try:
+                  body = main()
+                  # The repository receives only the checked SVG, never the source URL.
+                  with open("spotify-card.svg","wb") as file:
+                      file.write(body)
+                  print("Sanitized card generated.")
+              except Exception:
+                  raise SystemExit("Unable to generate a privacy-checked card; previous card retained.")
+          PY
+      - name: Publish only the sanitized SVG
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, hashlib, subprocess
+          repo = os.environ["GITHUB_REPOSITORY"]
+          branch = "spotify-card"
+          path = "spotify-card.svg"
+          def gh(endpoint, method="GET", body=None, required=True):
+              cmd = ["gh","api","--method",method,endpoint]
+              if body is not None: cmd += ["--input","-"]
+              res = subprocess.run(cmd,input=json.dumps(body) if body is not None else None,text=True,capture_output=True)
+              if res.returncode:
+                  if not required and "HTTP 404" in res.stderr: return None
+                  raise RuntimeError("GitHub API request failed")
+              return json.loads(res.stdout)
+          def main():
+              prefix = "repos/" + repo
+              ref = gh(prefix + "/git/ref/heads/" + branch, required=False)
+              if ref is None:
+                  gh(prefix + "/git/refs", "POST", {"ref":"refs/heads/" + branch, "sha":os.environ["GITHUB_SHA"]})
+              asset = gh(prefix + "/contents/" + path + "?ref=" + branch, required=False)
+              data = open(path,"rb").read()
+              checksum = hashlib.sha1(("blob %d\0" % len(data)).encode()+data).hexdigest()
+              if asset and asset["sha"] == checksum:
+                  print("Card unchanged.")
+                  return
+              body = {"message":"Update Spotify card","content":base64.b64encode(data).decode(),"branch":branch}
+              if asset: body["sha"] = asset["sha"]
+              gh(prefix + "/contents/" + path,"PUT",body)
+              print("Privacy-checked card published.")
+          try:
+              main()
+          except Exception:
+              raise SystemExit("Unable to publish card; previous card retained.")
+          PY
