@@ -121,6 +121,19 @@ I use isolated labs to test software, document findings and report issues respon
 ---
 ## `> ls ./projects --featured`
 
+### 🤖 RO·AI
+
+**Self-hosted AI agent orchestration platform.**
+
+RO·AI is my attempt to bring AI agents together in one place, on infrastructure I control. It combines scheduled tasks, agent collaboration, approval controls, activity logs and an interactive virtual office that reflects what the agents are doing.
+
+The project is experimental and still evolving. It's not intended as a production-ready security solution.
+
+`TypeScript` `Self-hosted` `Automation` `AI agents`
+
+[View repository →](https://github.com/Rooot3301/RO-AI)
+
+
 <table>
 <tr>
 <td width="50%" valign="top">
