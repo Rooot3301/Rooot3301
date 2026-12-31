@@ -67,17 +67,6 @@ The idea is simple:
 
 ---
 
-## `> cat current-focus.txt`
-
-🔐 **Infrastructure security** — hardening, segmentation, endpoint protection and monitoring  
-🐧 **Linux** — administration, automation and migration of services  
-🕵️ **OSINT** — passive reconnaissance and digital investigation  
-⚙️ **Automation** — removing repetitive infrastructure work with scripts and tooling  
-🏠 **Homelab** — experimenting with networking, virtualization and self-hosted services  
-🔬 **Security research** — understanding systems from both defensive and offensive perspectives  
-
----
-
 ## `> ls ./stack`
 
 ### Infrastructure & Networking
@@ -119,103 +108,6 @@ The idea is simple:
 I use isolated labs to test software, document findings and report issues responsibly.
 
 ---
-## `> ls ./projects --featured`
-
-### 🤖 RO·AI
-
-**Self-hosted AI agent orchestration platform.**
-
-RO·AI is my attempt to bring AI agents together in one place, on infrastructure I control. It combines scheduled tasks, agent collaboration, approval controls, activity logs and an interactive virtual office that reflects what the agents are doing.
-
-The project is experimental and still evolving. It's not intended as a production-ready security solution.
-
-`TypeScript` `Self-hosted` `Automation` `AI agents`
-
-[View repository →](https://github.com/Rooot3301/RO-AI)
-
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### 🔍 NETTRACE
-
-**Passive OSINT domain analysis toolkit.**
-
-Collect and correlate publicly available information about domains without relying on paid APIs.
-
-**Features**
-- WHOIS analysis
-- DNS enumeration
-- Certificate transparency
-- Passive subdomain discovery
-- JSON / TXT reports
-- Domain trust scoring
-
-**Stack**
-
-`Python` `OSINT` `DNS` `WHOIS`
-
-<a href="https://github.com/Rooot3301/NETTRACE">View repository →</a>
-
-</td>
-
-<td width="50%" valign="top">
-
-### ⚙️ Ninjaa
-
-**Linux RMM Agent Manager.**
-
-Tooling designed to automate deployment, maintenance and diagnostics of RMM agents across Linux systems.
-
-**Features**
-- RPM & DEB support
-- systemd management
-- Agent health checks
-- Integrity verification
-- SELinux / AppArmor detection
-- Automation-friendly CLI
-
-**Stack**
-
-`Bash` `Linux` `systemd` `Automation`
-
-<a href="https://github.com/Rooot3301/Ninjaa">View repository →</a>
-
-</td>
-</tr>
-</table>
-
----
-
-## `> ./tracesic --status`
-
-### 🐉 Tracesic
-
-**Digital Investigation Workspace — Work in progress**
-
-A local-first desktop workspace designed for cyber and forensic investigations.
-
-The objective is to bring together the different parts of an investigation into a single structured environment:
-
-```text
-case
-├── artifacts
-├── evidence
-├── notes
-├── timeline
-├── relationships
-└── reports
-```
-
-Built around the idea that investigation tooling should assist the analyst — **not replace their judgement**.
-
-`Python` · `PySide6` · `SQLite` · `SQLAlchemy` · `Pydantic`
-
-> Currently under development.
-
----
-
 ## `> ls ./security-research`
 
 I've recently started taking a closer look at the security of self-hosted applications. I test in isolated, authorized lab environments and try to understand what actually happens before drawing conclusions.
@@ -228,48 +120,6 @@ I've recently started taking a closer look at the security of self-hosted applic
 For code review and security work, I use Claude as a second pair of eyes: checking code, helping identify security issues and assisting with vulnerability fixes. I'm responsible for reviewing and validating the changes.
 
 I'm still learning, and I'd rather take the time to get a report right than rush one out.
-
----
-
-## `> sudo homelab status`
-
-### 🏠 Homelab
-
-My homelab is where most bad ideas become good learning experiences.
-
-```text
-                         INTERNET
-                            │
-                            ▼
-                    ┌──────────────┐
-                    │   FIREWALL   │
-                    │   OPNsense   │
-                    └──────┬───────┘
-                           │
-                 VLANs / IDS / IPS
-                           │
-                    ┌──────▼───────┐
-                    │   NETWORK    │
-                    │    10 GbE    │
-                    └──────┬───────┘
-                           │
-                ┌──────────▼──────────┐
-                │       PROXMOX       │
-                │                     │
-                ├── Monitoring        │
-                ├── DNS               │
-                ├── Security tooling  │
-                ├── Development       │
-                ├── Self-hosting      │
-                └── Experiments       │
-                └─────────────────────┘
-```
-
-It gives me a playground to experiment with:
-
-`Virtualization` · `Networking` · `VLANs` · `Firewalls` · `Linux` · `Containers` · `Monitoring` · `Security`
-
-without discovering in production that *“technically it worked in the lab”*.
 
 ---
 
