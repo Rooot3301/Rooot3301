@@ -29,6 +29,8 @@ Outside of work, I spend a fair amount of time in my homelab. That's where I exp
 
 I like understanding how things work, especially when they don't work the way they're supposed to.
 
+I still write a substantial part of my projects by hand. I use Claude for code review and occasional optimization suggestions.
+
 > Understand the system. Automate what can be automated. Secure what matters.
 
 ---
@@ -109,7 +111,7 @@ I'm currently exploring application security, with a particular interest in self
 
 My research focuses on access controls, authentication, secure configuration, dependency analysis and code review. I reproduce potential issues, document the evidence and report findings privately when I can demonstrate a real security impact. If something turns out to be an ordinary bug, I report it as such.
 
-For code review and security work, I use Claude as a second pair of eyes: checking code, helping identify security issues and assisting with vulnerability fixes. I'm responsible for reviewing and validating the changes.
+In security research, I use Claude to cross-check specific hypotheses. Findings still need to be verified against the code, test results and reproducible evidence.
 
 **Have a project you'd like me to take a look at?** I'm open to reviewing open-source or self-hosted applications, provided we agree on the testing scope and authorization. Feel free to reach out through [my portfolio](https://root3301.fr). I'm always happy to learn something new and help make a project more secure.
 
