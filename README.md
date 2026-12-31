@@ -52,7 +52,12 @@ I like understanding how things work, especially when they don't work the way th
 ![AdGuard](https://img.shields.io/badge/AdGuard-68BC71?style=flat-square&logo=adguard&logoColor=white)
 ![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
 
-VLANs · DNS / DNSSEC · TLS · Reverse proxies · Firewall policies
+![VLANs](https://img.shields.io/badge/VLANs-355B75?style=flat-square)
+![DNS](https://img.shields.io/badge/DNS-355B75?style=flat-square)
+![DNSSEC](https://img.shields.io/badge/DNSSEC-355B75?style=flat-square)
+![TLS](https://img.shields.io/badge/TLS-355B75?style=flat-square)
+![Reverse proxies](https://img.shields.io/badge/Reverse_proxies-355B75?style=flat-square)
+![Firewall policies](https://img.shields.io/badge/Firewall_policies-355B75?style=flat-square)
 
 ### Security & Monitoring
 ![SentinelOne](https://img.shields.io/badge/SentinelOne-6E1BFF?style=flat-square)
@@ -62,7 +67,11 @@ VLANs · DNS / DNSSEC · TLS · Reverse proxies · Firewall policies
 ![Graylog](https://img.shields.io/badge/Graylog-FF3633?style=flat-square&logo=graylog&logoColor=white)
 ![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=flat-square&logo=wireshark&logoColor=white)
 
-Endpoint protection · IDS/IPS · Log analysis · Incident response · Hardening
+![Endpoint protection](https://img.shields.io/badge/Endpoint_protection-773B53?style=flat-square)
+![IDS/IPS](https://img.shields.io/badge/IDS%2FIPS-773B53?style=flat-square)
+![Log analysis](https://img.shields.io/badge/Log_analysis-773B53?style=flat-square)
+![Incident response](https://img.shields.io/badge/Incident_response-773B53?style=flat-square)
+![Hardening](https://img.shields.io/badge/Hardening-773B53?style=flat-square)
 
 ### Development & Automation
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
@@ -86,7 +95,11 @@ Endpoint protection · IDS/IPS · Log analysis · Incident response · Hardening
 ![OSV](https://img.shields.io/badge/OSV-1A73E8?style=flat-square)
 ![GitHub Security Advisories](https://img.shields.io/badge/GitHub_Security_Advisories-181717?style=flat-square&logo=github&logoColor=white)
 
-Application security testing · OSINT · Code review · Dependency analysis · Responsible disclosure
+![Application security testing](https://img.shields.io/badge/Application_security_testing-3A515E?style=flat-square)
+![OSINT](https://img.shields.io/badge/OSINT-3A515E?style=flat-square)
+![Code review](https://img.shields.io/badge/Code_review-3A515E?style=flat-square)
+![Dependency analysis](https://img.shields.io/badge/Dependency_analysis-3A515E?style=flat-square)
+![Responsible disclosure](https://img.shields.io/badge/Responsible_disclosure-3A515E?style=flat-square)
 
 ---
 
