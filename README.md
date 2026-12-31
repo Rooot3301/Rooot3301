@@ -4,7 +4,7 @@
 
 ### Root3301
 
-**Cybersecurity · Infrastructure · OSINT · Digital Investigation**
+**Cybersecurity · Infrastructure · Security Research**
 
 *I spend a lot of time in front of a terminal. Sometimes it's even for work.*
 
@@ -16,9 +16,6 @@
 <a href="https://github.com/Rooot3301">
   <img src="https://img.shields.io/badge/GitHub-Rooot3301-181717?style=for-the-badge&logo=github&logoColor=white">
 </a>
-<a href="https://www.twitch.tv/Root33011">
-  <img src="https://img.shields.io/badge/Twitch-Root33011-9146FF?style=for-the-badge&logo=twitch&logoColor=white">
-</a>
 
 </div>
 
@@ -26,59 +23,36 @@
 
 ## `> whoami`
 
-Hey, I'm Root3301. I work in **cybersecurity and infrastructure**, mostly with Linux, networks, virtualization, endpoint security and monitoring.
+Hey, I'm Root3301. I work in **cybersecurity and IT infrastructure**, with a background in systems and network administration. My day-to-day work involves securing systems, investigating alerts, keeping services reliable and automating the repetitive stuff.
 
-Outside of work, I'm usually in my homelab trying something new. I like figuring out how things work, getting my hands dirty and building tools for problems I actually run into.
+Outside of work, I spend a fair amount of time in my homelab. That's where I experiment with network segmentation, virtualization, monitoring and self-hosted applications. I also build tools for problems I run into, and lately I've been spending more time on application security research.
 
-```text
-root@github
-│
-├── cybersecurity
-│   ├── infrastructure security
-│   ├── digital investigation
-│   ├── network analysis
-│   ├── OSINT
-│   └── security automation
-│
-├── infrastructure
-│   ├── Linux
-│   ├── Proxmox / VMware
-│   ├── networking & firewalls
-│   ├── monitoring
-│   └── self-hosting
-│
-├── development
-│   ├── Python
-│   ├── Bash
-│   ├── JavaScript / Node.js
-│   └── automation tooling
-│
-└── side_quests
-    ├── homelab
-    ├── space & science-fiction
-    ├── Star Citizen
-    ├── content creation
-    └── 33011 Digital
-```
+I like understanding how things work, especially when they don't work the way they're supposed to.
 
-The idea is simple:
-
-> **Understand the system. Automate what can be automated. Secure what matters.**
+> Understand the system. Automate what can be automated. Secure what matters.
 
 ---
 
 ## `> ls ./stack`
 
-### Infrastructure & Networking
+### Systems & Virtualization
 ![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
 ![Windows Server](https://img.shields.io/badge/Windows_Server-0078D4?style=flat-square)
 ![Proxmox](https://img.shields.io/badge/Proxmox-E57000?style=flat-square&logo=proxmox&logoColor=white)
 ![VMware](https://img.shields.io/badge/VMware-607078?style=flat-square&logo=vmware&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+![Debian](https://img.shields.io/badge/Debian-A81D33?style=flat-square&logo=debian&logoColor=white)
+![AlmaLinux](https://img.shields.io/badge/AlmaLinux-0F4266?style=flat-square&logo=almalinux&logoColor=white)
+
+### Networking & Web Infrastructure
 ![OPNsense](https://img.shields.io/badge/OPNsense-D94F00?style=flat-square&logo=opnsense&logoColor=white)
 ![pfSense](https://img.shields.io/badge/pfSense-212121?style=flat-square&logo=pfsense&logoColor=white)
+![MikroTik](https://img.shields.io/badge/MikroTik-293239?style=flat-square&logo=mikrotik&logoColor=white)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![AdGuard](https://img.shields.io/badge/AdGuard-68BC71?style=flat-square&logo=adguard&logoColor=white)
+![Nginx](https://img.shields.io/badge/Nginx-009639?style=flat-square&logo=nginx&logoColor=white)
+
+VLANs · DNS / DNSSEC · TLS · Reverse proxies · Firewall policies
 
 ### Security & Monitoring
 ![SentinelOne](https://img.shields.io/badge/SentinelOne-6E1BFF?style=flat-square)
@@ -88,6 +62,8 @@ The idea is simple:
 ![Graylog](https://img.shields.io/badge/Graylog-FF3633?style=flat-square&logo=graylog&logoColor=white)
 ![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=flat-square&logo=wireshark&logoColor=white)
 
+Endpoint protection · IDS/IPS · Log analysis · Incident response · Hardening
+
 ### Development & Automation
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)
@@ -96,30 +72,33 @@ The idea is simple:
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
 
-### Security Research & Lab
+### Data & Storage
+![MariaDB](https://img.shields.io/badge/MariaDB-003545?style=flat-square&logo=mariadb&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
+
+### Security Research
 ![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=flat-square&logo=kalilinux&logoColor=white)
 ![OWASP](https://img.shields.io/badge/OWASP-24292F?style=flat-square&logo=owasp&logoColor=white)
 ![OSV](https://img.shields.io/badge/OSV-1A73E8?style=flat-square)
 ![GitHub Security Advisories](https://img.shields.io/badge/GitHub_Security_Advisories-181717?style=flat-square&logo=github&logoColor=white)
 
-I use isolated labs to test software, document findings and report issues responsibly.
+Application security testing · OSINT · Code review · Dependency analysis · Responsible disclosure
 
 ---
+
 ## `> ls ./security-research`
 
-I've recently started taking a closer look at the security of self-hosted applications. I test in isolated, authorized lab environments and try to understand what actually happens before drawing conclusions.
+I'm currently exploring application security, with a particular interest in self-hosted software, open-source projects and web applications. I work from isolated labs, using test accounts and synthetic data rather than targeting live systems without permission.
 
-- Review application behavior, access controls and dependencies.
-- Reproduce potential issues with test accounts and keep clear evidence.
-- Distinguish ordinary bugs from vulnerabilities with a demonstrated security impact.
-- Report findings privately through the appropriate disclosure channel.
+My research focuses on access controls, authentication, secure configuration, dependency analysis and code review. I reproduce potential issues, document the evidence and report findings privately when I can demonstrate a real security impact. If something turns out to be an ordinary bug, I report it as such.
 
 For code review and security work, I use Claude as a second pair of eyes: checking code, helping identify security issues and assisting with vulnerability fixes. I'm responsible for reviewing and validating the changes.
 
-I'm still learning, and I'd rather take the time to get a report right than rush one out.
+**Have a project you'd like me to take a look at?** I'm open to reviewing open-source or self-hosted applications, provided we agree on the testing scope and authorization. Feel free to reach out through [my portfolio](https://root3301.fr). I'm always happy to learn something new and help make a project more secure.
 
 ---
 
@@ -195,9 +174,6 @@ I also run **33011 Digital**, where I build fan projects and share things I've m
 </a>
 <a href="https://github.com/Rooot3301">
   <img src="https://img.shields.io/badge/GitHub-Rooot3301-181717?style=for-the-badge&logo=github&logoColor=white">
-</a>
-<a href="https://www.twitch.tv/Root33011">
-  <img src="https://img.shields.io/badge/Twitch-Root33011-9146FF?style=for-the-badge&logo=twitch&logoColor=white">
 </a>
 
 </p>
