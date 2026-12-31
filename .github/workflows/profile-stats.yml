@@ -1,0 +1,117 @@
+name: Refresh public profile stats
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13 4 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Render public statistics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.parse,urllib.request,html
+          from collections import Counter
+          import xml.etree.ElementTree as ET
+          OWNER = os.environ.get("GITHUB_REPOSITORY_OWNER","Rooot3301")
+          TOKEN = os.environ.get("GH_TOKEN","")
+          def api(path, params=None):
+              url="https://api.github.com"+path
+              if params: url+="?"+urllib.parse.urlencode(params)
+              h={"Accept":"application/vnd.github+json","User-Agent":"Profile-public-stats","X-GitHub-Api-Version":"2022-11-28"}
+              if TOKEN: h["Authorization"]="Bearer "+TOKEN
+              with urllib.request.urlopen(urllib.request.Request(url,headers=h),timeout=20) as r:
+                  return json.load(r)
+          def svg_header(title,w=360,h=174):
+              return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(title,quote=True)}"><rect x=".5" y=".5" width="{w-1}" height="{h-1}" rx="8" fill="#141820" stroke="#303743"/><text x="16" y="27" font-family="system-ui, sans-serif" font-size="15" font-weight="600" fill="#e6edf3">{html.escape(title)}</text><path d="M16 39 H{w-16}" stroke="#303743"/>'
+          def svg_text(x,y,s,color="#c9d1d9",size=12,weight=400,anchor="start"):
+              return f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="system-ui, sans-serif" font-size="{size}" font-weight="{weight}" fill="{color}">{html.escape(str(s))}</text>'
+          def main():
+              owner=urllib.parse.quote(OWNER,safe="")
+              repos=[]
+              for page in range(1,21):
+                  chunk=api(f"/users/{owner}/repos",{"type":"owner","per_page":100,"page":page})
+                  repos += [r for r in chunk if not r.get("private",True) and r.get("owner",{}).get("login","").lower()==OWNER.lower()]
+                  if len(chunk)<100: break
+              originals=[r for r in repos if not r["fork"]]
+              languages=Counter()
+              for r in originals:
+                  name=urllib.parse.quote(r["name"],safe="")
+                  languages.update(api(f"/repos/{owner}/{name}/languages"))
+              def total(kind):
+                  return api("/search/issues",{"q":f"author:{OWNER} is:public is:{kind}","per_page":1})["total_count"]
+              stats=[("Public repositories",len(repos)),("Stars earned",sum(r["stargazers_count"] for r in originals)),("Forks",sum(r["forks_count"] for r in originals)),("Public pull requests",total("pr")),("Public issues",total("issue"))]
+              s=svg_header("GitHub / Public activity")
+              for i,(label,n) in enumerate(stats):
+                  y=59+i*22
+                  s+=svg_text(16,y,label)+svg_text(344,y,n,"#7dd3fc",13,600,"end")
+              s+="</svg>"
+              palette={"Python":"#3776AB","Shell":"#89e051","TypeScript":"#3178c6","JavaScript":"#f1e05a","HTML":"#e34c26","CSS":"#563d7c","PowerShell":"#5391fe","Go":"#00add8","Rust":"#dea584","C#":"#178600","C++":"#f34b7d","C":"#555555"}
+              top=languages.most_common(5)
+              total_bytes=sum(languages.values())
+              if not top or total_bytes<=0: raise ValueError("No language data")
+              rest=total_bytes-sum(n for _,n in top)
+              if rest>0: top.append(("Other",rest))
+              l=svg_header("Languages / Public repositories")
+              # Use measured source bytes, not a proficiency ranking or commit count.
+              x=16
+              for name,n in top:
+                  width=328*n/total_bytes
+                  l+=f'<rect x="{x:.2f}" y="48" width="{width:.2f}" height="8" rx="1" fill="{palette.get(name,"#8b949e")}"/>'
+                  x+=width
+              for i,(name,n) in enumerate(top):
+                  col=i//3; row=i%3; x=16+col*164; y=78+row*24
+                  l+=f'<circle cx="{x+4}" cy="{y-4}" r="4" fill="{palette.get(name,"#8b949e")}"/>'+svg_text(x+13,y,name)+svg_text(x+153,y,f"{100*n/total_bytes:.1f}%","#8b949e",11,400,"end")
+              l+=svg_text(16,163,"Measured by source bytes • non-fork public repos","#8b949e",10)+ "</svg>"
+              for svg in (s,l): ET.fromstring(svg)
+              return {"github-stats.svg":s.encode(), "github-languages.svg":l.encode()}
+          if __name__=="__main__":
+              try:
+                  for name,data in main().items():
+                      with open(name,"wb") as file: file.write(data)
+                  print("Public stats rendered.")
+              except Exception:
+                  raise SystemExit("Unable to generate public stats; previous cards retained.")
+          PY
+      - name: Publish SVG cards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import os,json,base64,hashlib,subprocess
+          repo=os.environ["GITHUB_REPOSITORY"]
+          branch="profile-stats"
+          def gh(endpoint,method="GET",body=None,required=True):
+              cmd=["gh","api","--method",method,endpoint]
+              if body is not None: cmd+=["--input","-"]
+              res=subprocess.run(cmd,input=json.dumps(body) if body is not None else None,text=True,capture_output=True)
+              if res.returncode:
+                  if not required and "HTTP 404" in res.stderr: return None
+                  raise RuntimeError("GitHub API request failed")
+              return json.loads(res.stdout)
+          def main():
+              prefix="repos/"+repo
+              if gh(prefix+"/git/ref/heads/"+branch,required=False) is None:
+                  gh(prefix+"/git/refs","POST",{"ref":"refs/heads/"+branch,"sha":os.environ["GITHUB_SHA"]})
+              for path in ["github-stats.svg","github-languages.svg"]:
+                  asset=gh(prefix+"/contents/"+path+"?ref="+branch,required=False)
+                  data=open(path,"rb").read()
+                  checksum=hashlib.sha1(("blob %d\0"%len(data)).encode()+data).hexdigest()
+                  if asset and asset["sha"]==checksum: continue
+                  payload={"message":"Refresh public GitHub statistics","content":base64.b64encode(data).decode(),"branch":branch}
+                  if asset: payload["sha"]=asset["sha"]
+                  gh(prefix+"/contents/"+path,"PUT",payload)
+              print("Public stats published.")
+          try:
+              main()
+          except Exception:
+              raise SystemExit("Unable to publish stats.")
+          PY
